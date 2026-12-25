@@ -149,6 +149,10 @@ class Breadcrumb_Trail {
 
 		// Let's find some items to add to the trail!
 		$this->add_items();
+
+		// Allow developers to overwrite the items for the breadcrumb trail.
+		// Applied here because add_items() returns early for many page types.
+		$this->items = array_unique( apply_filters( 'breadcrumb_trail_items', $this->items, $this->args ) );
 	}
 
 	/* ====== Public Methods ====== */
@@ -518,9 +522,6 @@ class Breadcrumb_Trail {
 
 		// Add paged items if they exist.
 		$this->add_paged_items();
-
-		// Allow developers to overwrite the items for the breadcrumb trail.
-		$this->items = array_unique( apply_filters( 'breadcrumb_trail_items', $this->items, $this->args ) );
 	}
 
 	/**
