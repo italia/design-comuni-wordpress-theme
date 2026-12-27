@@ -86,11 +86,13 @@ get_header();
 														<div id="collapse-one" class="accordion-collapse collapse show" role="region" aria-labelledby="accordion-title-one">
 															<div class="accordion-body">
 																<ul class="link-list" data-element="page-index">
+																	<?php if( $incarico_id ) { ?>
 																	<li class="nav-item">
 																		<a class="nav-link" href="#incarico">
 																		<span>Incarico</span>
 																		</a>
 																	</li>
+																	<?php } ?>
 																	<?php if( $organizzazioni){ ?>
 																	<li class="nav-item">
 																		<a class="nav-link" href="#organizzazioni">
@@ -216,6 +218,7 @@ get_header();
 							</div>
                     	</article>	
 							
+						<?php if( $organizzazioni ) { ?>
 						<article class="it-page-section anchor-offset mt-5"  data-audio>
                         <h4 id="organizzazioni">Organizzazioni</h4>
                         <div class="row">
@@ -227,6 +230,7 @@ get_header();
                         </div>
 						</div>
 						</article>
+						<?php } ?>
 							
 						<?php if( $competenze ) { ?>
 						<article class="it-page-section anchor-offset mt-5" data-audio>
